@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcelo De la Garza — Electrical &amp; Computer Engineer</title>
+<meta name="description" content="Portfolio of Marcelo De la Garza, Electrical and Computer Engineering student at CU Boulder — embedded systems, PCB design and hardware.">
+<style>
+  :root{
+    --ink:#16181d; --muted:#5b6170; --line:#e3e5ea; --bg:#fafaf8; --card:#ffffff;
+    --accent:#1f5f8b; --accent-soft:#e8f0f6; --gold:#b8892b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;background:rgba(250,250,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .brand{font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  nav ul{list-style:none;display:flex;gap:22px;font-size:14px}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--ink);text-decoration:none}
+
+  header{padding:72px 0 48px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  h1{font-size:46px;line-height:1.1;letter-spacing:-.025em;margin:10px 0 14px}
+  .lede{font-size:19px;color:var(--muted);max-width:640px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn:hover{text-decoration:none;border-color:#c9ccd4}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#184d72}
+  .contact-line{margin-top:22px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 22px}
+
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;letter-spacing:-.015em;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:28px}
+
+  .project{display:grid;grid-template-columns:320px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:22px}
+  .project .media{border-radius:8px;overflow:hidden;background:var(--accent-soft);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative}
+  .project .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .project .media .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--accent);font-size:14px;font-weight:600}
+  .project .media img + .ph{display:none}
+  .project .media.missing img{display:none}
+  .project .media.missing .ph{display:flex}
+  .project h3{font-size:20px;letter-spacing:-.01em;margin-bottom:2px}
+  .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .project p{margin-bottom:10px}
+  .label{font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .links{margin-top:10px;font-size:14px;font-weight:600}
+
+  .timeline{display:grid;gap:18px}
+  .item{display:grid;grid-template-columns:170px 1fr;gap:20px}
+  .item .when{font-size:14px;color:var(--muted);padding-top:2px}
+  .item h3{font-size:17px}
+  .item .org{color:var(--muted);font-size:15px;margin-bottom:4px}
+  .item ul{padding-left:18px}
+  .item li{margin-bottom:3px}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .skill h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+  .contact-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .contact-box .k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .contact-box .v{font-weight:600;word-break:break-word}
+
+  footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:760px){
+    h1{font-size:34px}
+    nav ul{display:none}
+    .project{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Marcelo De la Garza</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="eyebrow">Electrical &amp; Computer Engineering · CU Boulder · May 2027</div>
+    <h1>Marcelo De la Garza</h1>
+    <p class="lede">I build embedded systems and the boards they run on — from PID-controlled (Proportional-Integral-Derivative) heat-treatment hardware for gravity meters to a neural-network guitar pedal. Looking for entry-level hardware, electrical and firmware engineering roles starting 2027.</p>
+    <div class="actions">
+      <a class="btn primary" href="resume.pdf" download>Download résumé (PDF)</a>
+      <a class="btn" href="mailto:YOUR_EMAIL">Email me</a>
+      <a class="btn" href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/made9647" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="contact-line">
+      <span>Boulder, Colorado</span>
+      <span>YOUR_EMAIL</span>
+      <span>YOUR_PHONE</span>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Work I started and finished — what it does, what got in the way, and what I took from it.</p>
+
+    <article class="project">
+      <div class="media"><img src="images/spring-cooker.jpg" alt="PID-controlled spring stress-relief oven and control app" onerror="this.parentNode.classList.add('missing')"><div class="ph">Photo: spring stress-relief system</div></div>
+      <div>
+        <h3>PID-Controlled Spring Stress-Relief System</h3>
+        <div class="meta">Dynamic Gravity Systems · Internship · 2025–present</div>
+        <p>Gravity meters depend on calibration springs that must be heat-treated ("cooked") precisely to relieve internal stress. I built a closed-loop heating system that follows a temperature recipe using PID control, plus a Qt desktop application where operators configure recipes and monitor the process live.</p>
+        <p><span class="label">Challenge:</span> holding temperature tightly over long cycles while giving non-engineers a simple way to set up and watch a run. Pairing it with the oven temperature-regulator circuit I designed tied the hardware and software sides together.</p>
+        <div class="tags"><span class="tag">PID control</span><span class="tag">Qt</span><span class="tag">Embedded C</span><span class="tag">Temperature sensing</span></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="media"><img src="images/nam-pedal.jpg" alt="Neural Amp Modeler guitar pedal on a Daisy Seed board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Photo: NAM guitar pedal</div></div>
+      <div>
+        <h3>Neural Amp Modeler Guitar Pedal</h3>
+        <div class="meta">ECE Capstone · Team project · Aug 2026–present</div>
+        <p>A hardware guitar pedal that runs Neural Amp Modeler networks in real time on an Electro-Smith Daisy Seed (ARM Cortex-M7), reproducing a Fender '65 Twin Reverb, Vox AC30 and Marshall JCM800. I helped get live audio playing through the neural network on the board and ran SNR (Signal-to-Noise Ratio) and THD (Total Harmonic Distortion) testing.</p>
+        <p><span class="label">Challenge:</span> fitting neural-network inference into a tight real-time audio budget on a microcontroller. Next step is a custom PCB (Printed Circuit Board) based on the Daisy Pod schematic.</p>
+        <div class="tags"><span class="tag">ARM Cortex-M7</span><span class="tag">Real-time DSP</span><span class="tag">Audio testing</span><span class="tag">C/C++</span></div>
+        <div class="links"><a href="https://github.com/made9647/capstone_NAM" target="_blank" rel="noopener">View repository →</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="media"><img src="images/golden-arduino.jpg" alt="Custom ATmega328 Arduino-compatible board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Photo: "Golden Arduino" board</div></div>
+      <div>
+        <h3>"Golden Arduino" Custom Microcontroller Board</h3>
+        <div class="meta">ECEN 3730 PCB Design · Fall 2026</div>
+        <p>An Arduino-compatible board designed from schematic to layout in Altium Designer around an ATmega328 with a CH340G USB-to-serial bridge. I assembled and soldered it, burned the bootloader, and brought it up running firmware.</p>
+        <p><span class="label">Takeaway:</span> going from datasheet to a working, programmable board — and planning layout so bring-up and debugging are straightforward.</p>
+        <div class="tags"><span class="tag">Altium Designer</span><span class="tag">ATmega328</span><span class="tag">Soldering &amp; bring-up</span></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="media"><img src="images/hex-inverter.jpg" alt="PCB comparing good and bad layout of hex inverter circuits" onerror="this.parentNode.classList.add('missing')"><div class="ph">Photo: good vs. bad layout board</div></div>
+      <div>
+        <h3>Good vs. Bad Layout — Switching Noise Board</h3>
+        <div class="meta">ECEN 3730 PCB Design · Fall 2026</div>
+        <p>A board with two identical hex-inverter circuits — one with good layout practice, one with poor layout — clocked by a 555 timer and powered through an AMS1117 LDO (Low-Dropout regulator, 5 V to 3.3 V), to measure how layout alone changes switching noise.</p>
+        <p><span class="label">Takeaway:</span> return paths, decoupling and ground planes matter as much as the schematic.</p>
+        <div class="tags"><span class="tag">Signal integrity</span><span class="tag">555 timer</span><span class="tag">Measurement</span></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="media"><img src="images/fdtd.png" alt="FDTD Green's function research figure" onerror="this.parentNode.classList.add('missing')"><div class="ph">Figure: FDTD research</div></div>
+      <div>
+        <h3>Revisiting the 1/4π Constant in Discrete-Space FDTD Green's Functions</h3>
+        <div class="meta">Discovery Learning Apprenticeship · CU Boulder · 2024–2025</div>
+        <p>Research on FDTD (Finite-Difference Time-Domain) electromagnetic simulation, deriving a replacement function C′(R) for the classical 1/4π constant in unbounded discrete-space Green's functions. First-author paper, accepted for oral presentation at the 2027 USNC-URSI / IEEE AP-S National Radio Science Meeting (Boulder, January 2027).</p>
+        <p class="meta">With E. Newson, J. E. Ulmer, M. Piket-May and M. F. Hadi.</p>
+        <div class="tags"><span class="tag">Electromagnetics</span><span class="tag">Numerical methods</span><span class="tag">Technical writing</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Full details in my <a href="resume.pdf" download>résumé</a>.</p>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Aug 2025 – Present</div>
+        <div>
+          <h3>Engineering Intern</h3>
+          <div class="org">Dynamic Gravity Systems · Broomfield, CO</div>
+          <ul>
+            <li>Build gravity meters and their supporting production equipment.</li>
+            <li>Designed an oven temperature-regulator circuit and a PID-controlled spring stress-relief system with a Qt monitoring app.</li>
+            <li>Designing an automatic coil winder for motors.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">Aug 2024 – May 2025</div>
+        <div>
+          <h3>Undergraduate Researcher</h3>
+          <div class="org">Discovery Learning Apprenticeship · CU Boulder</div>
+          <ul><li>FDTD Green's function research leading to a first-author conference paper.</li></ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2015 – 2023</div>
+        <div>
+          <h3>Lead Engineer, "Power Pits"</h3>
+          <div class="org">Powerchair Football Mexico · Monterrey</div>
+          <ul><li>Repaired and maintained 30+ high-power electric chairs for adaptive soccer; led a team of 15+ student volunteers each year.</li></ul>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2021 – 2023</div>
+        <div>
+          <h3>Student President</h3>
+          <div class="org">Cruz Rosa Juvenil · Monterrey</div>
+          <ul><li>Led 20+ students a year organizing fundraisers for women's cancer treatment.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="timeline" style="margin-top:20px">
+      <div class="item">
+        <div class="when">Expected May 2027</div>
+        <div>
+          <h3>B.S. Electrical and Computer Engineering, Minor in Business</h3>
+          <div class="org">University of Colorado Boulder</div>
+          <ul><li>Chancellor's Achievement Scholarship (2023–present)</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools and areas I use on real projects.</p>
+    <div class="skills">
+      <div class="skill"><h3>Embedded</h3>C, Arduino, ESP32, ATmega328, Daisy Seed (ARM Cortex-M7)</div>
+      <div class="skill"><h3>Hardware</h3>PCB design in Altium Designer, schematic capture, soldering and board bring-up, control circuits</div>
+      <div class="skill"><h3>Software</h3>Qt desktop apps, Python (basic), Git / GitHub</div>
+      <div class="skill"><h3>Languages</h3>Spanish (native), English (fluent)</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">Open to entry-level hardware, electrical and firmware engineering roles starting 2027.</p>
+    <div class="contact-box">
+      <div><div class="k">Email</div><div class="v"><a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a></div></div>
+      <div><div class="k">Phone</div><div class="v">YOUR_PHONE</div></div>
+      <div><div class="k">LinkedIn</div><div class="v"><a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener">YOUR_LINKEDIN_URL</a></div></div>
+      <div><div class="k">Résumé</div><div class="v"><a href="resume.pdf" download>Download PDF</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Marcelo De la Garza · Boulder, Colorado</footer>
+
+</body>
+</html>
