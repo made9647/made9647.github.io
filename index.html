@@ -124,19 +124,19 @@
     <p class="sub">Work I started and finished — what it does, what got in the way, and what I took from it.</p>
 
     <article class="project">
-      <div class="media board"><a href="images/guitar-amp-poster.jpg" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="images/guitar-amp-poster.jpg" alt="Senior design expo poster for the Portable Multi-Effect Guitar Amplifier" onerror="this.closest('.media').classList.add('missing')"></a><div class="ph">Guitar amplifier poster</div></div>
+      <div class="media board"><a href="guitar-amp-poster.jpg" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="guitar-amp-poster.jpg" alt="Senior design expo poster for the Portable Multi-Effect Guitar Amplifier" onerror="this.closest('.media').classList.add('missing')"></a><div class="ph">Guitar amplifier poster</div></div>
       <div>
         <h3>Portable Multi-Effect Guitar Amplifier</h3>
         <div class="meta">ECEE Senior Design Capstone · Team of 6 · Aug 2026–present</div>
         <p>A battery-powered touchscreen guitar amplifier that runs real-time WaveNet neural amp models — Neural Amp Modeler (NAM) captures of amps like the Fender Twin Reverb, Vox AC30 and Marshall JCM800 — on a Daisy Seed (ARM Cortex-M7). A two-board design separates the audio PCB (Printed Circuit Board) from the power PCB with its 10 W speaker amplifier, and an ESP32-S3 runs the touchscreen and talks to the Daisy over UART (serial).</p>
         <p><span class="label">My role:</span> I own the back-end firmware for neural inference, effects and live playing. Our team optimized the inference engine layer by layer (2.4× faster), so five models fit in 58% of the 1 ms audio budget with zero overruns while matching reference NAM output within 5.4×10⁻⁶. I built an automated loopback test suite (firmware + Python, 25 checks) that measures 99.7 dB SNR (Signal-to-Noise Ratio), −77.7 dB THD+N (Total Harmonic Distortion plus Noise) and 2.36 ms latency.</p>
         <div class="tags"><span class="tag">Daisy Seed / Cortex-M7</span><span class="tag">Real-time audio</span><span class="tag">ESP32-S3</span><span class="tag">Audio testing</span></div>
-        <div class="links"><a href="images/guitar-amp-poster.jpg" target="_blank" rel="noopener">View expo poster →</a> &nbsp;·&nbsp; <a href="https://github.com/made9647/capstone_NAM" target="_blank" rel="noopener">View repository →</a></div>
+        <div class="links"><a href="guitar-amp-poster.jpg" target="_blank" rel="noopener">View expo poster →</a> &nbsp;·&nbsp; <a href="https://github.com/made9647/capstone_NAM" target="_blank" rel="noopener">View repository →</a></div>
       </div>
     </article>
 
     <article class="project">
-      <div class="media board"><img src="images/spring-cooker-pcb.png" alt="3D render of the spring cooker regulator PCB" onerror="this.parentNode.classList.add('missing')"><div class="ph">Spring cooker PCB render</div></div>
+      <div class="media board"><img src="spring-cooker-pcb.png" alt="3D render of the spring cooker regulator PCB" onerror="this.parentNode.classList.add('missing')"><div class="ph">Spring cooker PCB render</div></div>
       <div>
         <h3>Spring Cooker — PID-Controlled Spring Heat-Treatment System</h3>
         <div class="meta">Dynamic Gravity Systems · Internship · 2025–present</div>
@@ -144,48 +144,48 @@
         <p>An ESP32-C3 reads the spring's temperature with an MLX90614 infrared sensor and runs PID (Proportional-Integral-Derivative) control, switching a BUZ11 MOSFET (power transistor) through the oven-regulator board I designed in Eagle and reused as the heater driver. A Pololu Tic drives the stepper, and a Qt desktop app configures recipes, runs them automatically and logs data over USB.</p>
         <p><span class="label">Challenge:</span> making it fail safe — the heater shuts off if the ESP32 resets or the PC stops talking for 3 seconds, and the firmware enforces a trip temperature and duty-cycle cap. I documented it all in an 18-page build and operation manual.</p>
         <div class="tags"><span class="tag">ESP32-C3</span><span class="tag">PID control</span><span class="tag">Qt</span><span class="tag">Power switching</span><span class="tag">Stepper control</span></div>
-        <div class="links"><a href="docs/spring-cooker-manual.pdf" target="_blank" rel="noopener">Read the build &amp; operation manual →</a></div>
+        <div class="links"><a href="spring-cooker-manual.pdf" target="_blank" rel="noopener">Read the build &amp; operation manual →</a></div>
       </div>
     </article>
 
     <article class="project">
-      <div class="media board"><img src="images/board1-555-timer.png" alt="3D render of the 555 timer LED board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 1 render</div></div>
+      <div class="media board"><img src="board1-555-timer.png" alt="3D render of the 555 timer LED board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 1 render</div></div>
       <div>
         <h3>Board 1 — 555 Timer LED Board</h3>
         <div class="meta">ECEN 3730 PCB Design · Fall 2026</div>
         <p>My first board in Altium Designer: a 555 timer oscillator driving a bank of LEDs, powered from a 5 V barrel jack with a power-on indicator and switches to enable the timer and the LEDs. Four LEDs use different series resistors (10 kΩ, 1 kΩ, 300 Ω, 50 Ω) to show how current sets brightness, and test points bring out the supply and 555 output for scope measurements.</p>
         <p><span class="label">Takeaway:</span> the full flow from schematic to layout to fabrication to a measured, working board — and designing in test points from the start.</p>
         <div class="tags"><span class="tag">Altium Designer</span><span class="tag">555 timer</span><span class="tag">Test-point design</span></div>
-        <div class="links"><a href="docs/board1-report.pdf" target="_blank" rel="noopener">Read the report →</a></div>
+        <div class="links"><a href="board1-report.pdf" target="_blank" rel="noopener">Read the report →</a></div>
       </div>
     </article>
 
     <article class="project">
-      <div class="media board"><img src="images/board2-switching-noise.png" alt="3D render of the good vs bad layout switching noise board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 2 render</div></div>
+      <div class="media board"><img src="board2-switching-noise.png" alt="3D render of the good vs bad layout switching noise board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 2 render</div></div>
       <div>
         <h3>Board 2 — Switching Noise with Good and Bad Layout</h3>
         <div class="meta">ECEN 3730 PCB Design · Fall 2026</div>
         <p>Two identical hex-inverter circuits on one board — one laid out with good practice, one deliberately poor — clocked by a 555 timer and powered through an AMS1117 LDO (Low-Dropout regulator, 5 V to 3.3 V). Matching test points on each side let me measure how layout alone changes switching noise and ground bounce.</p>
         <p><span class="label">Takeaway:</span> return paths, decoupling and ground planes matter as much as the schematic.</p>
         <div class="tags"><span class="tag">Signal integrity</span><span class="tag">Ground bounce</span><span class="tag">Measurement</span></div>
-        <div class="links"><a href="docs/board2-report.pdf" target="_blank" rel="noopener">Read the report →</a></div>
+        <div class="links"><a href="board2-report.pdf" target="_blank" rel="noopener">Read the report →</a></div>
       </div>
     </article>
 
     <article class="project">
-      <div class="media board"><img src="images/board3-golden-arduino.png" alt="3D render of the Golden Arduino board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 3 render</div></div>
+      <div class="media board"><img src="board3-golden-arduino.png" alt="3D render of the Golden Arduino board" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 3 render</div></div>
       <div>
         <h3>Board 3 — "Golden Arduino"</h3>
         <div class="meta">ECEN 3730 PCB Design · Fall 2026</div>
         <p>An Arduino Uno-compatible board designed from scratch around an ATmega328 with a CH340G USB-to-serial bridge, on-board 3.3 V regulator, and standard shield headers. I soldered it, burned the bootloader, and verified firmware upload over USB.</p>
         <p><span class="label">Takeaway:</span> going from datasheets to a working, programmable microcontroller board — and placing test points so bring-up and debugging are straightforward.</p>
         <div class="tags"><span class="tag">ATmega328</span><span class="tag">USB-to-serial</span><span class="tag">Soldering &amp; bring-up</span></div>
-        <div class="links"><a href="docs/board3-report.pdf" target="_blank" rel="noopener">Read the report →</a></div>
+        <div class="links"><a href="board3-report.pdf" target="_blank" rel="noopener">Read the report →</a></div>
       </div>
     </article>
 
     <article class="project">
-      <div class="media board"><img src="images/board4-instrument-droid.png" alt="3D render of the instrument droid Arduino shield" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 4 render</div></div>
+      <div class="media board"><img src="board4-instrument-droid.png" alt="3D render of the instrument droid Arduino shield" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 4 render</div></div>
       <div>
         <h3>Board 4 — Instrument Droid Shield</h3>
         <div class="meta">ECEN 3730 PCB Design · Fall 2026 · In progress</div>
@@ -196,14 +196,14 @@
     </article>
 
     <article class="project">
-      <div class="media board" style="background:#fff"><img src="images/fdtd.png" alt="FDTD Green's function research figure" onerror="this.parentNode.classList.add('missing')"><div class="ph">Figure: FDTD research</div></div>
+      <div class="media board" style="background:#fff"><img src="fdtd.png" alt="FDTD Green's function research figure" onerror="this.parentNode.classList.add('missing')"><div class="ph">Figure: FDTD research</div></div>
       <div>
         <h3>Revisiting the 1/4π Constant in Discrete-Space FDTD Green's Functions</h3>
         <div class="meta">Discovery Learning Apprenticeship · CU Boulder · 2024–2025</div>
         <p>Research on FDTD (Finite-Difference Time-Domain) electromagnetic simulation, deriving — through nonlinear least-squares curve fitting — a discretization-dependent replacement for the classical 1/4π constant that improves accuracy at low cells-per-wavelength in unbounded discrete-space Green's functions. First-author paper, accepted for oral presentation at the 2027 USNC-URSI / IEEE AP-S National Radio Science Meeting (Boulder, January 2027).</p>
         <p class="meta">With E. Newson, J. E. Ulmer, M. Piket-May and M. F. Hadi.</p>
         <div class="tags"><span class="tag">Electromagnetics</span><span class="tag">Numerical methods</span><span class="tag">Technical writing</span></div>
-        <div class="links"><a href="docs/fdtd-paper.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a></div>
+        <div class="links"><a href="fdtd-paper.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a></div>
       </div>
     </article>
   </div>
