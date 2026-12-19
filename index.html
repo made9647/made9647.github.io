@@ -185,13 +185,15 @@
     </article>
 
     <article class="project">
-      <div class="media board"><img src="board4-instrument-droid.png" alt="3D render of the instrument droid Arduino shield" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 4 render</div></div>
+      <div class="media board"><img src="board4-finished.jpg" alt="Finished Flatirons-shaped instrument droid shield on an Arduino with its LEDs on" onerror="this.parentNode.classList.add('missing')"><div class="ph">Board 4 render</div></div>
       <div>
         <h3>Board 4: Instrument Droid Shield</h3>
-        <div class="meta">ECEN 3730 PCB Design · Fall 2026 · In progress</div>
-        <p>A 4-layer shield for the Arduino Uno R3 that turns it into a measuring tool. It measures the output resistance (Thevenin resistance) of a voltage source by putting a load on it and reading how much the voltage drops. It has a custom board shape, status LEDs, a buzzer and test points on the main signals.</p>
-        <p><span class="label">What I'm learning:</span> how to plan a 4-layer board and how to put analog measurement and microcontroller control on the same board.</p>
-        <div class="tags"><span class="tag">4-layer PCB</span><span class="tag">Arduino shield</span><span class="tag">Analog measurement</span></div>
+        <div class="meta">ECEN 3730 PCB Design · Fall 2026</div>
+        <p>My first 4-layer board. It's a shield for the Arduino Uno that measures the output resistance (Thevenin resistance) of any voltage source you plug into it. The Arduino tells a DAC (Digital-to-Analog Converter) how much current to pull, and an op amp and a MOSFET pull that current in short pulses. An ADC (Analog-to-Digital Converter) measures the current and the voltage, and the Arduino calculates the resistance from how much the voltage drops. I shaped the board like the Flatirons in Boulder, with RGB LEDs on top of the peaks.</p>
+        <p>It worked. A 9.5 Ω test resistor measured about 9.9 Ω from 3 mA to 147 mA (the extra 0.4 Ω is the alligator clips and contacts). A 6 V bench supply measured 0.15 Ω and a laptop USB port measured 0.89 Ω, and the low and high current ranges agreed within 1%.</p>
+        <p><span class="label">Challenge:</span> the ADC chip was really small and I shorted its pins a few times. Reworking it pulled a copper trace off, so I had to fix it with a jumper wire. I also learned that swapping parts during assembly has side effects: using a 47 nF capacitor instead of 1 nF made the high range too slow, which I fixed in the Arduino code.</p>
+        <div class="tags"><span class="tag">4-layer PCB</span><span class="tag">I2C</span><span class="tag">Electronic load</span><span class="tag">Analog measurement</span></div>
+        <div class="links"><a href="board4-report.pdf" target="_blank" rel="noopener">Read the report</a></div>
       </div>
     </article>
 
